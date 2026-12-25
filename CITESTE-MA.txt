@@ -1,0 +1,36 @@
+VIA SALUTIS - joc online (versiune pentru site propriu)
+
+CE E ÎN FOLDER
+  server.js        serverul (arbitrul jocului, ține conexiunile deschise)
+  engine.js        regulile jocului, rulate de server
+  public/          pagina jocului, imaginile și fundalul
+  package.json     lista de programe de care are nevoie serverul
+
+PAȘI (Render, gratuit) - aproximativ 10 minute
+1. Fă cont gratuit pe https://github.com (dacă nu ai deja).
+2. Pe GitHub: butonul verde "New" -> nume "via-salutis" -> Create repository.
+3. În pagina repository-ului apasă "uploading an existing file" și trage în ea
+   TOT conținutul acestui folder (sunt doar câteva fișiere, sub 100: server.js,
+   engine.js, package.json, package-lock.json, render.yaml și folderul public,
+   care are 5 fișiere în el). Apoi "Commit changes".
+   Nu încărca folderul node_modules (dacă există).
+4. Fă cont gratuit pe https://render.com (poți intra cu contul GitHub).
+5. În Render: "New +" -> "Web Service" -> alege repository-ul via-salutis.
+   Setări: Runtime = Node, Build Command = npm install,
+   Start Command = node server.js, Instance Type = Free. Apoi "Create Web Service".
+6. După 2-3 minute primești un link de forma https://via-salutis-xxxx.onrender.com
+   Acesta e linkul jocului. Îl dai prietenilor, fără cont Claude, fără nimic altceva.
+
+FOLOSIRE
+  Scrii un nume -> "Creează o cameră" -> se copiază invitația (link + cod).
+  Ceilalți deschid linkul, scriu un nume și intră cu codul.
+
+DE ȘTIUT
+  - Planul gratuit adoarme serverul după ~15 minute fără nimeni. Prima deschidere
+    după pauză durează 30-60 de secunde. Dacă vrei fără așteptare: plan plătit
+    (aprox. 7 USD/lună), sau deschideți linkul cu 1 minut înainte să jucați.
+  - Un joc în desfășurare trăiește în memoria serverului. Dacă serverul se repornește
+    (actualizare, adormire), camerele deschise se pierd.
+  - Cărțile fiecărui jucător sunt trimise doar jucătorului respectiv.
+  - Test local (opțional, cu Node 18+): npm install, apoi node server.js,
+    deschide http://localhost:3000

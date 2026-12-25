@@ -1,0 +1,33 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Via Salutis</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet"><style>:root{color-scheme:dark;--ink:#f3e9cf;--gold:#e8bf62;--p:#3b2a17;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;padding:12px;color:var(--ink);font:16px Georgia,serif;background:radial-gradient(ellipse at 50% -10%,#6b8f4e 0,#2e4a2c 40%,#14210f 100%) fixed}
+h1{font:700 30px Cinzel,Georgia,serif;text-align:center;margin:4px 0 10px;color:var(--gold);text-shadow:0 2px 0 #4a3210,0 0 18px #ffd57a88;letter-spacing:2px}
+button,input,select{font:inherit;color:#2b1c08;background:linear-gradient(#f6dc94,#d29f45);border:1px solid #7a5418;border-radius:10px;padding:7px 12px;margin:3px;box-shadow:0 3px 0 #7a5418,0 6px 10px #0006;cursor:pointer;transition:.12s}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #7a5418}button:disabled{opacity:.4;cursor:default}
+#map{overflow:auto;height:58vh;border-radius:16px;border:3px solid #c9a24a;box-shadow:inset 0 0 60px #000a,0 10px 30px #000a;background:radial-gradient(ellipse at 50% 30%,#8fbf6a,#3d6b34 70%,#1d3a1c);perspective:900px}
+#map svg{transform:rotateX(34deg) scale(1.1);transform-origin:50% 60%;margin:5% auto}
+
+.row{display:flex;gap:14px;overflow-x:auto;align-items:start;padding:14px 4px;}
+.c{flex:0 0 min(260px,75vw);text-align:center;transition:.2s}.c img{width:100%;border-radius:12px;box-shadow:0 8px 18px #000a}
+.pl{border-left:8px solid;border-radius:12px;padding:6px 12px;margin:6px 0;background:linear-gradient(#4b3820cc,#2c1f10cc);box-shadow:0 5px 12px #0007}
+details{background:#0004;border-radius:10px;padding:4px 10px;margin:4px 0}h3{font-family:Cinzel,Georgia,serif;color:var(--gold)}.vc{display:inline-flex;flex-direction:column;align-items:center;width:82px;margin:4px 6px 4px 0;padding:6px 4px;color:#2b1c08;background:linear-gradient(#f0dba8,#d9b878);border:2px solid #16100a;border-radius:8px;box-shadow:0 4px 8px #0008,inset 0 0 0 3px #e8cf96,inset 0 0 0 4px #8a6a30;vertical-align:top}.vc b{font:700 24px Cinzel,Georgia,serif}.vc button{padding:1px 9px;margin:1px}#map{height:60vh;overflow:auto}#map .mp{display:inline-block;padding:30vh 45vw}#map svg{transform:rotateX(34deg);transform-origin:50% 60%}
+body{padding-bottom:230px}#fan{position:fixed;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(#0000,#0b1608ee 18%);padding:18px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+#fan .fh{text-align:center;font-size:14px}.fr{display:flex;overflow-x:auto;padding:12px 24px 0}.fc{flex:none;width:112px;margin-left:-34px;border-radius:9px;box-shadow:0 6px 14px #000c;cursor:pointer}.fc:first-child{margin-left:0}.fc.on{outline:3px solid #ffd45a;transform:translateY(-16px)}
+.dp{border-color:#e8bf62!important}.row{overflow-x:auto}details>summary{cursor:pointer}.flat svg{transform:none!important}#map.fit .mp{padding:0;width:100%;height:100%;display:block}#map.fit{height:75vh;overflow:hidden}#mw{position:relative}.mz{position:absolute;right:10px;top:10px;z-index:5;display:flex;gap:6px}.mz button{width:40px;height:40px;padding:0;font-size:20px;border-radius:50%;margin:0}.menu{display:inline-block;margin:3px}.menu summary{cursor:pointer;display:inline-block;padding:7px 14px;border:1px solid #7a5418;border-radius:10px;background:linear-gradient(#f6dc94,#d29f45);color:#2b1c08;box-shadow:0 3px 0 #7a5418}.menu>div{margin-top:6px}.help{max-width:720px;margin:auto}.help h2,.help h3{font-family:Cinzel,Georgia,serif;color:#e8bf62}.row .c{flex:0 0 clamp(130px,13vw,240px)!important}.dp img[width],.pl>img[width]{width:clamp(150px,15vw,300px)!important;height:auto}
+.fc{width:clamp(112px,11vw,190px)!important;margin-left:calc(clamp(112px,11vw,190px)*-.3)!important}.fc:first-child{margin-left:0!important}
+body{padding-bottom:calc(clamp(112px,11vw,190px)*1.46 + 90px)!important}body{background:#6fb0ee!important}body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#0003,#0000 40%,#0006),url(bg.webp) center top/cover no-repeat}.pl,details{backdrop-filter:blur(2px)}body{font-size:17px;line-height:1.45}
+#app{max-width:1180px;margin:0 auto;padding:14px 18px 20px;background:rgba(8,16,8,.80);border:1px solid rgba(232,191,98,.35);border-radius:18px;box-shadow:0 10px 40px #000a;color:#fbf5e4}
+h1{text-shadow:0 2px 0 #4a3210,0 0 18px #ffd57a88,0 4px 14px #000}
+#app p,#app summary,#app .pl,#app details{color:#fbf5e4}
+#app .pl{background:linear-gradient(#4b3820f2,#2c1f10f2)}
+#app details{background:rgba(0,0,0,.35)}
+.help{background:rgba(8,16,8,.92)!important;font-size:18px}
+.mz button{background:linear-gradient(#f6dc94,#d29f45)}
+@media (max-width:900px){.pl,details,#app{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#map{perspective:none!important}}</style>
+<h1>Via Salutis</h1><div id="app"></div>
+<script>
+window.IMG={};
+window.__ready=(async()=>{const [ix,buf]=await Promise.all([fetch('images.json').then(r=>r.json()),fetch('images.bin').then(r=>r.arrayBuffer())]);for(const k in ix){const o=ix[k];IMG[k]=URL.createObjectURL(new Blob([buf.slice(o[0],o[0]+o[1])],{type:'image/webp'}))}})();
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('app').innerHTML='<p>Se încarcă jocul…</p>';
+__ready.then(()=>{const s=document.createElement('script');s.src='game.js';document.body.appendChild(s)}).catch(()=>{document.getElementById('app').innerHTML='<p>Nu am putut încărca imaginile. Reîncarcă pagina.</p>'})});
+</script></html>
