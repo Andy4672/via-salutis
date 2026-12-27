@@ -28,11 +28,11 @@ amos(){let n=S.p.reduce((s,p)=>s+p.v[0],0),l=Ln();all().forEach(k=>S.p[nb(ME,k)]
 andrei(){draw1(ME);ask('who',{e:'draw',o:1})},ch2(){ask('v',{to:ME});ask('v',{to:ME})},mag(){ask('cards',{src:'disc',pool:S.x.slice(0,-1),to:ME,title:'Prenez une carte parmi les cartes jouées'})},inv2(){FX.mag();FX.mag()},
 toma(){all().forEach(i=>S.p[i].v[1]>2&&draw1(i))},ap8(){S.p[ME].next=8},ap6(){S.p[ME].next=6},zah(){ask('v',{to:ME});ask('who',{e:'gift',o:1})},laz(){ask('cards',{src:'deck',pool:S.d.slice(),to:ME,title:'Prenez une carte de la pioche'})},
 sim(){[...new Set([nb(ME,1),nb(ME,-1)])].filter(i=>i!=ME).forEach(i=>ask('cards',{src:'hand',from:i,pool:S.p[i].h.slice(),to:ME,title:'Prenez une carte de '+S.p[i].n}))},
-luca(){ask('who',{a:[2,0,0],dr:1})},marcu(){ask('who',{a:[0,2,0],dr:1})},ioan(){ask('who',{a:[1,0,0],dr:2})},dr2(){ask('who',{a:[0,0,0],dr:2})},rob(){S.rob=2*Ln()+1},mana(){all().forEach(i=>ask('v',{to:i}))},
+luca(){add(ME,[2,0,0]);draw1(ME,1)},marcu(){add(ME,[0,2,0]);draw1(ME,1)},ioan(){add(ME,[1,0,0]);draw1(ME,2)},dr2(){add(ME,[0,0,0]);draw1(ME,2)},rob(){S.rob=2*Ln()+1},mana(){all().forEach(i=>ask('v',{to:i}))},
 rugul(){ask('cards',{src:'deck',pool:S.d.slice(-3).reverse(),to:ME,title:'Prenez une des 3 cartes suivantes',after:'ord'})},har(){ask('cards',{src:'deck',pool:S.d.slice(-2).reverse(),to:ME,title:'Prenez une des 2 cartes suivantes'})},
 plagi(){oth().forEach(i=>ask('v',{from:i}))},swap(){ask('who',{e:'swap',o:1})},cina(){all().forEach(i=>add(i,[1,0,0]));ask('who',{e:'swap2',o:1,opt:1})},exod(){all().forEach(k=>ask('place',{p:nb(ME,k)}))},vis(){ask('who',{e:'vis',o:1,opt:1})},
 pac(){ask('who',{a:[-1,0,0],dr:-1})},vit(){ask('who',{a:[0,-1,0],ap:2})},irod(){let M=Math.max(...S.p.map(tot));all().filter(i=>tot(S.p[i])==M).forEach(r=>{ask('v',{from:r});ask('v',{from:r})})},ema(){S.p[ME].em=2},ana(){S.dir*=-1;S.again=1},
-rot(){let h=S.p.map(p=>p.h),l=h.length;S.p.forEach((p,i)=>p.h=h[nb(i,-1)])},babel(){let h=mix(S.p.flatMap(p=>p.h.splice(0)));h.forEach((c,k)=>S.p[nb(ME,k)].h.push(c))},dbl(){ask('who',{e:'dbl'})},
+rot(){let h=S.p.map(p=>p.h),l=h.length;S.p.forEach((p,i)=>p.h=h[nb(i,-1)])},babel(){let h=mix(S.p.flatMap(p=>p.h.splice(0)));h.forEach((c,k)=>S.p[nb(ME,k)].h.push(c))},dbl(){S.p[ME].v[2]*=2;win(S.p[ME])},
 come(){ask('who',{e:'come',o:1})},burn(){ask('who',{e:'burn',o:1})},eli(){S.p[ME].eli=1},far(){for(let n=3;n--;)ask('who',{e:'steal',o:1})},conv(){ask('who',{e:'steal',o:1})},moi(){ask('mv',{p:ME,n:10})},fil(){ask('who',{e:'fil',o:1})},
 marea(){ask('who',{e:'marea',o:1})},sfat(){let l=Ln();oth().forEach(i=>ask('v',{from:i,to:nb(i,-1)}))},jud(){ask('who',{e:'jA',o:1})},
 magii(){let k=kingKey();if(!k)return log('La tuile Royaume n\'a pas été posée.');let p=S.p[ME],dk=bfs(k),dd=dk[p.q];if(dd==null)return;let ds=bfs(p.q),h=dd>>1,c=Object.keys(ds).find(n=>ds[n]==h&&dk[n]==dd-h);if(c){p.q=c;win(p)}},
@@ -97,7 +97,7 @@ if(ma(p,12))b+=btn('Jeter une vertu de chaque type (mission)',"act('mthrow')",of
 if(mh(p,3)&&!p.fd)b+=btn('Piocher une carte gratuitement (mission)',"act('mfd')",off||p.inv);
 return b};
 const WQ={mgive:'Mission : choisissez le joueur à qui vous donnez une vertu.',mrm1:'Mission : choisissez le joueur dont vous retirez une carte mission.',mspy:'Mission : choisissez le joueur que vous observez (vous verrez chaque carte qu\'il pioche).'};
-function fx(c,me){ME=me;let e=F[c];if(e==null)return log('Cette carte n\'a pas d\'effet direct.');if(/^[vao][0-9B-]{3}$/.test(e)){let a=[...e.slice(1)].map(num);if(e[0]=='v')ask('who',{a});else(e[0]=='a'?all():oth()).forEach(i=>add(i,a));return}FX[e]()}
+function fx(c,me){ME=me;let e=F[c];if(e==null)return log('Cette carte n\'a pas d\'effet direct.');if(/^[vao][0-9B-]{3}$/.test(e)){let a=[...e.slice(1)].map(num);if(e[0]=='v'){if(Math.min(...a)>=0)add(ME,a);else ask('who',{a})}else(e[0]=='a'?all():oth()).forEach(i=>add(i,a));return}FX[e]()}
 // ---- pași de alegere ----
 function actorOf(s){return s.k=='place'?s.p:s.by!=null?s.by:(s.k=='v'&&s.from!=null&&s.to==null)?s.from:s.me}
 function who(i){let s=S.q.shift(),p=S.p[i],me=s.me,g=S.G||{};ME=me;if(['steal','burn','skip','isa','vis','fil','come','swap','swap2','jA','jB','marea'].includes(s.e)&&(g.prot||[]).includes(i))return draw();
