@@ -34,3 +34,6 @@ DE ȘTIUT
   - Cărțile fiecărui jucător sunt trimise doar jucătorului respectiv.
   - Test local (opțional, cu Node 18+): npm install, apoi node server.js,
     deschide http://localhost:3000
+
+NOU: boti (1-4, usor/mediu/expert), salvare/incarcare partida, spectator, statistici + clasament, reactii emoji, jurnal, sunete si muzica, tutorial.
+Fisiere noi: bot.js, enginectx.js, public/extra.js. Pe Render, camerele si clasamentul se pastreaza intr-un folder "data" (se pierde la redeploy, daca nu adaugi un Disk).
