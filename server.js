@@ -18,7 +18,7 @@ const rooms=new Map();
 const CH='abcdefghjkmnpqrstuvwxyz23456789';
 const BOTN=['Ruth','Daniel','Estera','Iosua','Naomi','Samuel','Debora','Gideon'];
 const LV=['ease','med','exp'];
-const EMO=['👍','😂','😮','😢','🙏','🔥','👏','😡'];
+const EMO=['👍','👎','😂','😮','😢','😡','🙏','🔥','👏','❤️','😍','😎','🤔','😴','🥳','😅','😇','💪','👀','🙌','🤝','🎉','😱','🤣','😉','😭','💯','✝️','⚓','🕊️','⭐','🍀'];
 let dirty=false;
 // ---------- statistici ----------
 let STATS={};try{STATS=JSON.parse(fs.readFileSync(path.join(DATA,'stats.json'),'utf8'))}catch(e){}

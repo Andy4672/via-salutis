@@ -95,7 +95,7 @@ function turn(i,lv){const p=S.p[i],cs=cands(i);
 // ---------- reacții ----------
 function rvOK(v,i,k){const al=v.k=='i'?['mih']:v.k=='c'?['min','ing','rug','mih','fec','lep']:v.tk=='D'?['agar','rug','furt','min','mih']:['pred','min','mih'];const L=v.r[v.r.length-1];
  if(!al.includes(k))return false;if(k=='mih')return v.k=='i'?i!=v.by:(v.r.length>0&&L.p!=i);if(k=='min')return v.r.length?L.p!=i:(v.k=='c'&&i!=v.by);
- if(v.k=='c')return(k!='fec'||i==v.by)&&(k!='rug'||isNeg(v.c))&&(k!='lep'||(i!=v.by&&isNeg(v.c)));
+ if(v.k=='c')return(k!='fec'||i==v.by)&&(k!='ing'||i!=v.by)&&(k!='rug'||isNeg(v.c))&&(k!='lep'||(i!=v.by&&isNeg(v.c)));
  if(v.k=='t')return k=='furt'||k=='pred'||(k=='agar'&&i==v.by)||(k=='rug'&&i==v.by&&chain(v.r).some(e=>e.t=='furt'));return false}
 function wantReact(v,i,k,lv){if(lv=='ease')return false;const L=v.r[v.r.length-1],neg=v.c!=null&&isNeg(v.c),code=v.c!=null?F[v.c]:null,hitsMe=neg&&code&&/^[ao]/.test(code)&&(code[0]=='a'||v.by!=i);
  const leader=tot(S.p[i])>=Math.max(...S.p.map(tot));let pr=lv=='exp'?1:.5;
