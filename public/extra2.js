@@ -112,6 +112,8 @@ const st=document.createElement('style');st.textContent=`
 #xg .mc{border:2px solid #e8bf62;border-radius:10px;background:#3b2a17;padding:8px 12px;max-width:330px;font-size:14px}#xg .mc b{color:#ffe27a}
 #xg .rt{transition:transform .5s}
 #xg svg.dg{width:min(300px,90%);height:auto}
+#map svg{transform:rotateX(56deg) scale(1.1);transform-origin:50% 55%}#map .mp{perspective:1300px}
+@media (max-width:700px){body{padding-top:62px!important;padding-bottom:calc(var(--fanh,150px) + 40px)!important}}
 #xside{position:fixed;top:0;right:0;bottom:0;width:min(300px,86vw);z-index:90;background:#1a1109f5;border-left:2px solid #e8bf62;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .25s;color:#f3e9cf;box-shadow:-6px 0 20px #0009}
 body.xlo #xside{transform:none}
 #xside .t{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-weight:bold;border-bottom:1px solid #e8bf6255}
@@ -279,12 +281,12 @@ function moveSvg(ok){const R=30,pts=(cx,cy)=>[0,1,2,3,4,5].map(k=>{const a=Math.
 function kindCards(kinds){const o=[],seen={};try{for(let c=0;c<C.length;c++){if(!C[c]||!C[c][0])continue;const k=kindOf(c);if(k&&kinds.includes(k)&&!seen[k]){seen[k]=1;o.push(c)}}}catch(e){}return o}
 function cardEl(c){const d=h('div');d.className='cp';const im=document.createElement('img');im.src=C[c][0];d.appendChild(im);return d}
 const VIS=[
- ()=>{const d=h('div');d.className='vis';for(let j=0;j<3;j++){const w=h('div','display:flex;align-items:center;gap:4px;font-size:24px;font-weight:bold');const i=h('div');i.className='vi';i.innerHTML=V[j];w.append(i,h('span',null,'≥5'));d.appendChild(w)}d.appendChild(h('span','font-size:26px','→'));if(T&&T.K){const im=document.createElement('img');im.className='tl';im.src=T.K;d.appendChild(im)}return d},
+ ()=>{const d=h('div');d.className='vis';for(let j=0;j<3;j++){const w=h('div','display:flex;align-items:center;gap:4px;font-size:24px;font-weight:bold');const i=h('div');i.className='vi';i.innerHTML=V[j];w.append(i,h('span',null,'≥5'));d.appendChild(w)}d.appendChild(h('span','font-size:26px','→'));if(T&&T.K){const im=document.createElement('img');im.className='tl';im.src=T.K;im.style.clipPath='polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)';d.appendChild(im)}return d},
  ()=>{const d=h('div');d.className='vis';for(let k=0;k<4;k++){const a=h('div');a.className='ap';d.appendChild(a)}return d},
  ()=>{const d=h('div');d.className='vis';d.innerHTML=hexSvg();return d},
  ()=>{const d=h('div');d.className='vis';let id=0;try{id=RE.findIndex(e=>e.length==3);if(id<0)id=0}catch(e){}const im=document.createElement('img');im.className='tl rt';im.style.width='150px';im.src=RT[id];let a=0;const b=h('button',null,t('rot'));b.onclick=()=>{a+=60;im.style.transform='rotate('+a+'deg)'};d.append(im,b);return d},
  ()=>{const d=h('div');d.className='vis';RT.forEach(s=>{const im=document.createElement('img');im.className='ts';im.src=s;d.appendChild(im)});return d},
- ()=>{const d=h('div');d.className='vis';['D','O','M','K'].forEach(k=>{if(!T[k])return;const w=h('div');w.className='cp';const im=document.createElement('img');im.src=T[k];im.style.cssText='width:84px;border-radius:0';w.append(im,h('b',null,t('n')[k]));d.appendChild(w)});return d},
+ ()=>{const d=h('div');d.className='vis';['D','O','M','K'].forEach(k=>{if(!T[k])return;const w=h('div');w.className='cp';const im=document.createElement('img');im.src=T[k];im.style.cssText='width:84px;border-radius:0;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)';w.append(im,h('b',null,t('n')[k]));d.appendChild(w)});return d},
  ()=>{const d=h('div');d.className='vis';[[true,'ok'],[false,'no']].forEach(([ok,k])=>{const w=h('div');w.className='cp';w.style.maxWidth='170px';w.innerHTML=moveSvg(ok);w.appendChild(h('b',null,t(k)));d.appendChild(w)});return d},
  ()=>{const d=h('div');d.className='vis';const seen={};let n=0;try{for(let c=0;c<C.length&&n<4;c++){if(!C[c]||!C[c][0]||kindOf(c))continue;const e=F[c]||'';if(seen[e])continue;seen[e]=1;d.appendChild(cardEl(c));n++}}catch(e){}return d},
  ()=>{const d=h('div');d.className='vis';kindCards(['min','ing','rug','lep','mih','fec']).forEach(c=>d.appendChild(cardEl(c)));return d},

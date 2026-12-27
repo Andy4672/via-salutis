@@ -101,7 +101,7 @@ const bSave=btn('💾',T('save'),()=>send({t:'save'}));bSave.style.display='none
 bar.append(bMus,bSfx,bEmo,bSt,bSave);
 function showPop(k){if(X.menu==k){X.menu=null;pop.style.display='none';return}X.menu=k;pop.style.display='block';paintPop()}
 function paintPop(){if(!X.menu){return}pop.textContent='';
- if(X.menu=='emo'){['👍','😂','😮','😢','🙏','🔥','👏','😡'].forEach(e=>{const b=h('button','font-size:26px',e);b.onclick=()=>{if(NET.on)send({t:'emo',e});X.menu=null;pop.style.display='none'};pop.appendChild(b)})}
+ if(X.menu=='emo'){['👍','👎','😂','😮','😢','😡','🙏','🔥','👏','❤️','😍','😎','🤔','😴','🥳','😅','😇','💪','👀','🙌','🤝','🎉','😱','🤣','😉','😭','💯','✝️','⚓','🕊️','⭐','🍀'].forEach(e=>{const b=h('button','font-size:26px',e);b.onclick=()=>{if(NET.on)send({t:'emo',e});X.menu=null;pop.style.display='none'};pop.appendChild(b)})}
  else if(X.menu=='stats'){pop.appendChild(h('b',null,T('pers')));const L=JSON.parse(LS('via_stats')||'{"g":0,"w":0,"gb":0,"wb":0}');pop.appendChild(h('div',null,`${T('g')}: ${L.g} · ${T('w')}: ${L.w} · ${T('gb')}: ${L.wb}/${L.gb}`));
   pop.appendChild(h('b','display:block;margin-top:8px',T('glob')));const G=X.top;
   if(!G||!G.length)pop.appendChild(h('div',null,T('none')));else{const tb=document.createElement('table');const hd=tb.insertRow();['#',T('pl'),T('w'),T('g')].forEach(x=>{const c=document.createElement('th');c.textContent=x;hd.appendChild(c)});G.forEach((r,i)=>{const tr=tb.insertRow();[i+1,r.name,r.w,r.g].forEach(x=>tr.insertCell().textContent=x)});pop.appendChild(tb)}}
