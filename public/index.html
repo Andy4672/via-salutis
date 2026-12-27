@@ -25,9 +25,19 @@ h1{text-shadow:0 2px 0 #4a3210,0 0 18px #ffd57a88,0 4px 14px #000}
 .mz button{background:linear-gradient(#f6dc94,#d29f45)}
 @media (max-width:900px){.pl,details,#app{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#map{perspective:none!important}}</style>
 <h1>Via Salutis</h1><div id="app"></div>
+<div id="lg" style="position:fixed;top:8px;right:10px;z-index:70;font:14px sans-serif;background:#1d140bcc;border:1px solid #e8bf62;border-radius:14px;padding:3px 9px;color:#f3e9cf"></div>
 <script>
+const LANGS=['ro','en','fr','it','sw'];
+try{window.LANG=localStorage.getItem('via_lang')||'ro'}catch(e){window.LANG='ro'}
+if(!LANGS.includes(window.LANG))window.LANG='ro';
+const LG=window.LANG,SUF=LG=='ro'?'':'_'+LG;
+const LOAD={ro:'Se încarcă jocul…',en:'Loading the game…',fr:'Chargement du jeu…',it:'Caricamento del gioco…',sw:'Inapakia mchezo…'};
+const FAIL={ro:'Nu am putut încărca imaginile. Reîncarcă pagina.',en:'Could not load the images. Reload the page.',fr:'Impossible de charger les images. Rechargez la page.',it:'Impossibile caricare le immagini. Ricarica la pagina.',sw:'Imeshindwa kupakia picha. Pakia upya ukurasa.'};
+const lgd=document.getElementById('lg');
+LANGS.forEach((l,k)=>{const a=document.createElement('a');a.href='#';a.textContent=l.toUpperCase();a.style.cssText='color:inherit;text-decoration:none'+(l==LG?';font-weight:bold;color:#e8bf62':'');a.onclick=e=>{e.preventDefault();if(l==LG)return;try{localStorage.setItem('via_lang',l)}catch(x){}location.reload()};if(k)lgd.append(' | ');lgd.append(a)});
+setInterval(()=>{lgd.style.display=(window.NET&&NET.on&&NET.started)?'none':'block'},700);
 window.IMG={};
-window.__ready=(async()=>{const [ix,buf]=await Promise.all([fetch('images.json').then(r=>r.json()),fetch('images.bin').then(r=>r.arrayBuffer())]);for(const k in ix){const o=ix[k];IMG[k]=URL.createObjectURL(new Blob([buf.slice(o[0],o[0]+o[1])],{type:'image/webp'}))}})();
-document.addEventListener('DOMContentLoaded',()=>{document.getElementById('app').innerHTML='<p>Se încarcă jocul…</p>';
-__ready.then(()=>{const s=document.createElement('script');s.src='game.js';document.body.appendChild(s)}).catch(()=>{document.getElementById('app').innerHTML='<p>Nu am putut încărca imaginile. Reîncarcă pagina.</p>'})});
+window.__ready=(async()=>{const [ix,buf]=await Promise.all([fetch('images'+SUF+'.json').then(r=>r.json()),fetch('images'+SUF+'.bin').then(r=>r.arrayBuffer())]);for(const k in ix){const o=ix[k];IMG[k]=URL.createObjectURL(new Blob([buf.slice(o[0],o[0]+o[1])],{type:'image/webp'}))}})();
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('app').innerHTML='<p>'+LOAD[LG]+'</p>';
+__ready.then(()=>{const s=document.createElement('script');s.src=LG=='ro'?'game.js':'game_'+LG+'.js';s.onload=()=>{const x=document.createElement('script');x.src='extra.js';document.body.appendChild(x)};document.body.appendChild(s)}).catch(()=>{document.getElementById('app').innerHTML='<p>'+FAIL[LG]+'</p>'})});
 </script></html>
